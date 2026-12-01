@@ -1,1 +1,364 @@
+:root {
+  --ocean-deep: #073b4c;
+  --stitch-blue: #1b6ca8;
+  --tropical-teal: #118ab2;
+  --hibiscus-red: #c1121f;
+  --angel-pink: #ff70a6;
+  --sunset-gold: #ffbe0b;
+  --sand-light: #fffdf7;
+  --sand-card: #f0f9fc;
+  --text-dark: #102a43;
+}
 
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text-dark);
+  line-height: 1.6;
+  background:
+    radial-gradient(circle at 10% 15%, rgba(255, 190, 11, 0.25) 0%, transparent 32%),
+    radial-gradient(circle at 90% 20%, rgba(255, 112, 166, 0.22) 0%, transparent 35%),
+    linear-gradient(180deg, #073b4c 0%, #1b6ca8 36%, #48cae4 74%, #fdf0d5 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.island-wave {
+  height: 8px;
+  background: linear-gradient(90deg, var(--hibiscus-red), var(--sunset-gold), var(--tropical-teal), var(--angel-pink));
+}
+
+/* High-Visibility Keyboard Focus Ring (Homework 4 Accessibility Upgrade) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--sunset-gold);
+  outline-offset: 3px;
+}
+
+header {
+  background-color: var(--ocean-deep);
+  color: #ffffff;
+  border-bottom: 4px solid var(--hibiscus-red);
+}
+
+.header-inner {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.brand h1 {
+  font-size: 1.75rem;
+  letter-spacing: 0.4px;
+}
+
+.brand p {
+  font-size: 0.95rem;
+  color: #d1e5f0;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 0.45rem 0.75rem;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+}
+
+nav a:hover {
+  background-color: var(--stitch-blue);
+}
+
+main {
+  max-width: 1050px;
+  width: 100%;
+  margin: 2rem auto;
+  padding: 0 1.25rem;
+  flex: 1;
+  display: grid;
+  gap: 2rem;
+}
+
+section {
+  background-color: var(--sand-light);
+  border-radius: 16px;
+  padding: 1.75rem;
+  box-shadow: 0 10px 25px rgba(7, 59, 76, 0.24);
+  border: 2px solid #90e0ef;
+}
+
+h2 {
+  color: var(--ocean-deep);
+  font-size: 1.5rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 3px solid var(--tropical-teal);
+  display: inline-block;
+  padding-bottom: 0.2rem;
+}
+
+/* Hero Section */
+.hero-banner {
+  background: linear-gradient(135deg, #073b4c 0%, #1b6ca8 100%);
+  color: #ffffff;
+  border: 2px solid #48cae4;
+}
+
+.hero-banner h2 {
+  color: var(--sunset-gold);
+  border-bottom-color: var(--sunset-gold);
+}
+
+.lead-text {
+  font-size: 1.05rem;
+  color: #f0f9fc;
+  margin-bottom: 1.25rem;
+  max-width: 72ch;
+}
+
+.bio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.bio-pill {
+  background-color: rgba(7, 59, 76, 0.65);
+  border: 1px solid #90e0ef;
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.bio-pill h3 {
+  color: var(--sunset-gold);
+  font-size: 1.05rem;
+  margin-bottom: 0.35rem;
+}
+
+.bio-pill p {
+  font-size: 0.95rem;
+  color: #ffffff;
+}
+
+/* Filter Controls */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.controls {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+button {
+  background-color: var(--stitch-blue);
+  color: #ffffff;
+  border: none;
+  padding: 0.6rem 1.05rem;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: var(--ocean-deep);
+}
+
+button[aria-pressed="true"] {
+  background-color: var(--hibiscus-red);
+}
+
+/* Responsive CSS Grid (Homework 3 Architecture) */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  background-color: var(--sand-card);
+  border: 2px solid #90e0ef;
+  border-radius: 12px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.card-top h3 {
+  color: var(--ocean-deep);
+  font-size: 1.15rem;
+  margin-top: 0.45rem;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: var(--stitch-blue);
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+}
+
+.card p {
+  font-size: 0.95rem;
+  color: var(--text-dark);
+}
+
+.card-links {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 0.25rem;
+}
+
+.card-links a {
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--ocean-deep);
+  background-color: #caf0f8;
+  border: 1px solid var(--tropical-teal);
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+}
+
+.card-links a:hover {
+  background-color: var(--sunset-gold);
+  border-color: var(--ocean-deep);
+}
+
+/* Contact Form */
+form {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 520px;
+  margin-top: 1rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.3rem;
+}
+
+label {
+  font-weight: 700;
+  color: var(--ocean-deep);
+}
+
+input,
+textarea {
+  padding: 0.65rem;
+  border: 2px solid var(--tropical-teal);
+  border-radius: 8px;
+  font: inherit;
+  background-color: #ffffff;
+  color: var(--text-dark);
+}
+
+#form-status {
+  font-weight: 700;
+  color: var(--ocean-deep);
+}
+
+/* Footer & Live New Castle, DE Weather */
+footer {
+  background-color: var(--ocean-deep);
+  color: #ffffff;
+  border-top: 5px solid var(--sunset-gold);
+  margin-top: 2rem;
+}
+
+.footer-inner {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 1.75rem 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.ohana-quote {
+  font-style: italic;
+  color: #caf0f8;
+  margin: 0.4rem 0;
+}
+
+.footer-links {
+  margin-top: 0.5rem;
+}
+
+.footer-links a {
+  color: var(--sunset-gold);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+.weather-box {
+  background-color: #114b66;
+  border: 2px solid #48cae4;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+}
+
+.weather-box h3 {
+  font-size: 1rem;
+  color: var(--sunset-gold);
+  margin-bottom: 0.35rem;
+}
+
+.weather-details {
+  font-size: 0.95rem;
+  color: #ffffff;
+}
+
+.weather-box button {
+  margin-top: 0.65rem;
+  background-color: var(--sunset-gold);
+  color: var(--ocean-deep);
+  font-size: 0.85rem;
+  padding: 0.4rem 0.85rem;
+}
+
+.weather-box button:hover {
+  background-color: #ffd166;
+}

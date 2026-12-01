@@ -3,291 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MaryAnn Duman | Web Portfolio</title>
-  <style>
-    :root {
-      --ocean-deep: #073b4c;
-      --stitch-blue: #1b6ca8;
-      --tropical-teal: #118ab2;
-      --hibiscus-pink: #d90429;
-      --sand-light: #fffdf7;
-      --sand-card: #f2f9fb;
-      --text-dark: #102a43;
-      --focus-ring: #ffbe0b;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      color: var(--text-dark);
-      line-height: 1.6;
-      /* Lilo & Stitch Tropical Ocean & Hibiscus Gradient Ground */
-      background:
-        radial-gradient(circle at 12% 18%, rgba(255, 190, 11, 0.25) 0%, transparent 32%),
-        radial-gradient(circle at 88% 22%, rgba(217, 4, 41, 0.18) 0%, transparent 35%),
-        linear-gradient(180deg, #0b4f6c 0%, #1b6ca8 38%, #48cae4 72%, #fdf0d5 100%);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    header {
-      background-color: var(--ocean-deep);
-      color: #ffffff;
-      border-bottom: 5px solid var(--hibiscus-pink);
-    }
-
-    .header-inner {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 1.25rem 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .brand h1 {
-      font-size: 1.65rem;
-      letter-spacing: 0.5px;
-    }
-
-    .brand p {
-      font-size: 0.95rem;
-      color: #caf0f8;
-    }
-
-    nav ul {
-      display: flex;
-      list-style: none;
-      gap: 1.25rem;
-      flex-wrap: wrap;
-    }
-
-    nav a {
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 600;
-      padding: 0.35rem 0.65rem;
-      border-radius: 6px;
-      transition: background-color 0.2s ease;
-    }
-
-    nav a:hover {
-      background-color: var(--stitch-blue);
-    }
-
-    a:focus,
-    button:focus,
-    input:focus,
-    textarea:focus {
-      outline: 3px solid var(--focus-ring);
-      outline-offset: 2px;
-    }
-
-    main {
-      max-width: 1000px;
-      width: 100%;
-      margin: 2rem auto;
-      padding: 0 1.25rem;
-      flex: 1;
-      display: grid;
-      gap: 2rem;
-    }
-
-    section {
-      background-color: var(--sand-light);
-      border-radius: 16px;
-      padding: 1.75rem;
-      box-shadow: 0 10px 24px rgba(7, 59, 76, 0.22);
-      border: 2px solid #ade8f4;
-    }
-
-    h2 {
-      color: var(--ocean-deep);
-      font-size: 1.45rem;
-      margin-bottom: 0.75rem;
-      border-bottom: 3px solid var(--tropical-teal);
-      display: inline-block;
-      padding-bottom: 0.2rem;
-    }
-
-    .hero-banner {
-      background: linear-gradient(135deg, #073b4c 0%, #1b6ca8 100%);
-      color: #ffffff;
-      border: none;
-    }
-
-    .hero-banner h2 {
-      color: #ffbe0b;
-      border-bottom-color: #ffbe0b;
-    }
-
-    .hero-banner p {
-      margin-top: 0.5rem;
-      font-size: 1.05rem;
-      max-width: 68ch;
-    }
-
-    .controls {
-      margin: 1rem 0 1.25rem;
-      display: flex;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-
-    button {
-      background-color: var(--stitch-blue);
-      color: #ffffff;
-      border: none;
-      padding: 0.6rem 1.1rem;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      cursor: pointer;
-    }
-
-    button:hover {
-      background-color: var(--ocean-deep);
-    }
-
-    button[aria-pressed="true"] {
-      background-color: var(--hibiscus-pink);
-    }
-
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .card {
-      background-color: var(--sand-card);
-      border: 2px solid #90e0ef;
-      border-radius: 12px;
-      padding: 1.25rem;
-    }
-
-    .card h3 {
-      color: var(--stitch-blue);
-      margin-bottom: 0.4rem;
-    }
-
-    .tag {
-      display: inline-block;
-      margin-top: 0.75rem;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--ocean-deep);
-      background-color: #caf0f8;
-      padding: 0.2rem 0.6rem;
-      border-radius: 999px;
-    }
-
-    form {
-      display: grid;
-      gap: 0.85rem;
-      max-width: 500px;
-      margin-top: 0.75rem;
-    }
-
-    .field {
-      display: grid;
-      gap: 0.3rem;
-    }
-
-    label {
-      font-weight: 700;
-      color: var(--ocean-deep);
-    }
-
-    input,
-    textarea {
-      padding: 0.65rem;
-      border: 2px solid #48cae4;
-      border-radius: 8px;
-      font: inherit;
-      background-color: #ffffff;
-      color: var(--text-dark);
-    }
-
-    #form-status {
-      font-weight: 700;
-      color: var(--ocean-deep);
-    }
-
-    /* Footer with Live New Castle, DE Weather */
-    footer {
-      background-color: var(--ocean-deep);
-      color: #ffffff;
-      border-top: 5px solid #ffbe0b;
-      margin-top: 2rem;
-    }
-
-    .footer-inner {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 1.75rem 1.5rem;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.5rem;
-      align-items: center;
-    }
-
-    .ohana-quote {
-      font-style: italic;
-      color: #caf0f8;
-      margin-top: 0.35rem;
-    }
-
-    .weather-box {
-      background-color: #114b66;
-      border: 2px solid #48cae4;
-      border-radius: 12px;
-      padding: 1rem 1.25rem;
-    }
-
-    .weather-box h3 {
-      font-size: 1rem;
-      color: #ffbe0b;
-      margin-bottom: 0.35rem;
-    }
-
-    .weather-details {
-      font-size: 0.95rem;
-      color: #ffffff;
-    }
-
-    .weather-box button {
-      margin-top: 0.65rem;
-      background-color: #ffbe0b;
-      color: #073b4c;
-      font-size: 0.85rem;
-      padding: 0.4rem 0.8rem;
-    }
-
-    .weather-box button:hover {
-      background-color: #ffd166;
-    }
-  </style>
+  <title>MaryAnn Duman | IT &amp; Web Development Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body id="top">
+  <!-- Decorative Island Wave (aria-hidden per WCAG audit) -->
+  <div class="island-wave" aria-hidden="true"></div>
+
   <header>
     <div class="header-inner">
       <div class="brand">
         <h1>MaryAnn Duman</h1>
-        <p>Web Developer &bull; Aloha &amp; Ohana Inspired Design</p>
+        <p>Aspiring Network Systems Administrator &amp; Engineer &bull; Aloha &amp; Ohana Inspired</p>
       </div>
       <nav aria-label="Primary Navigation">
         <ul>
-          <li><a href="#about">About</a></li>
-          <li><a href="#projects">Projects</a></li>
+          <li><a href="#about">About Me</a></li>
+          <li><a href="#projects">Coursework &amp; Milestones</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
@@ -295,45 +27,123 @@
   </header>
 
   <main>
+    <!-- Hero & Personal Story -->
     <section id="about" class="hero-banner">
-      <h2>Aloha! Welcome to My Portfolio</h2>
-      <p>
-        Hi, I&rsquo;m <strong>MaryAnn Duman</strong>. Inspired by Lilo &amp; Stitch&rsquo;s spirit of creativity, curiosity, and
-        <em>&ldquo;Ohana means family,&rdquo;</em> I build accessible, responsive websites that welcome every user on any device.
+      <h2>Aloha! Welcome to My Capstone Portfolio</h2>
+      <p class="lead-text">
+        Hi, I&rsquo;m <strong>MaryAnn Duman</strong> from <strong>New Castle, Delaware (19720)</strong>. Inspired by Lilo &amp; Stitch&rsquo;s
+        motto—<em>&ldquo;Ohana means family. Family means nobody gets left behind or forgotten&rdquo;</em>—I am building a career in
+        <strong>Network Systems Administration &amp; Engineering</strong> while creating accessible, user-friendly web projects.
       </p>
+
+      <div class="bio-grid">
+        <article class="bio-pill">
+          <h3>Ohana &amp; Home Life</h3>
+          <p>Proud mom of 6 kids (4 girls ages 14, 11, 8, and 5; 2 boys ages 6 and 2) and fiancée &amp; stepmom to 4 boys.</p>
+        </article>
+        <article class="bio-pill">
+          <h3>Gaming &amp; Downtime</h3>
+          <p>When I&rsquo;m not coding or studying IT, you can find me playing <strong>Fortnite on my PS5</strong>.</p>
+        </article>
+        <article class="bio-pill">
+          <h3>Career Dream</h3>
+          <p>Studying Introduction to Information Technology with a goal of becoming a Network Systems Administrator &amp; Engineer.</p>
+        </article>
+      </div>
     </section>
 
+    <!-- All 6 GitHub Projects & Milestones -->
     <section id="projects">
-      <h2>Capstone Projects</h2>
-      <div class="controls" role="group" aria-label="Filter projects by category">
-        <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All Projects</button>
-        <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web Apps</button>
-        <button type="button" class="filter-btn" data-filter="design" aria-pressed="false">UI &amp; Design</button>
+      <div class="section-header">
+        <h2>My GitHub Projects &amp; Milestones</h2>
+        <div class="controls" role="group" aria-label="Filter projects by type">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All Work (6)</button>
+          <button type="button" class="filter-btn" data-filter="homework" aria-pressed="false">Homeworks</button>
+          <button type="button" class="filter-btn" data-filter="milestone" aria-pressed="false">Milestones &amp; Web</button>
+        </div>
       </div>
 
       <div class="project-grid">
-        <article class="card" data-category="web">
-          <h3>Live Local Weather Tracker</h3>
-          <p>Fetches real-time weather conditions for New Castle, Delaware using asynchronous JavaScript and accessible live regions.</p>
-          <span class="tag">Web App &bull; API</span>
+        <!-- 1. My First Website -->
+        <article class="card" data-category="milestone">
+          <div class="card-top">
+            <span class="badge">Live Site</span>
+            <h3>My First Website</h3>
+          </div>
+          <p>Responsive mermaid-themed personal webpage built with HTML and CSS featuring frosted-glass info cards and local weather integration.</p>
+          <div class="card-links">
+            <a href="https://github.io" target="_blank" rel="noopener noreferrer" aria-label="View My First Website live demo, opens in a new tab">Live Demo</a>
+            <a href="https://github.com/mduman31/myfirstwebsite" target="_blank" rel="noopener noreferrer" aria-label="View My First Website source code on GitHub, opens in a new tab">GitHub Repo</a>
+          </div>
         </article>
 
-        <article class="card" data-category="design">
-          <h3>Ohana Community Landing Page</h3>
-          <p>A semantic, mobile-first island-themed webpage built with CSS Grid, high-contrast colors, and full keyboard navigation.</p>
-          <span class="tag">UI &amp; Design</span>
+        <!-- 2. Homework 2 -->
+        <article class="card" data-category="homework">
+          <div class="card-top">
+            <span class="badge">CSS Styling</span>
+            <h3>Homework 2: Styling Your Page</h3>
+          </div>
+          <p>Component-based personal landing page showcasing custom color palettes, typography, family highlights, and gaming interests.</p>
+          <div class="card-links">
+            <a href="https://github.io" target="_blank" rel="noopener noreferrer" aria-label="View Homework 2 live demo, opens in a new tab">Live Demo</a>
+            <a href="https://github.com/mduman31/Homework2" target="_blank" rel="noopener noreferrer" aria-label="View Homework 2 source code on GitHub, opens in a new tab">GitHub Repo</a>
+          </div>
         </article>
 
-        <article class="card" data-category="web">
-          <h3>Interactive Task Planner</h3>
-          <p>A keyboard-friendly daily planner that lets users organize goals with instant feedback and clean form validation.</p>
-          <span class="tag">Web App &bull; JS</span>
+        <!-- 3. Homework 3 -->
+        <article class="card" data-category="homework">
+          <div class="card-top">
+            <span class="badge">CSS Grid</span>
+            <h3>Homework 3: Responsive Grid Layout</h3>
+          </div>
+          <p>Transitioned static layout blocks into a fluid CSS Grid system with decoupled external stylesheets and mobile-ready breakpoints.</p>
+          <div class="card-links">
+            <a href="https://github.com/mduman31/Homework3" target="_blank" rel="noopener noreferrer" aria-label="View Homework 3 source code on GitHub, opens in a new tab">GitHub Repo</a>
+          </div>
+        </article>
+
+        <!-- 4. Homework 4 -->
+        <article class="card" data-category="homework">
+          <div class="card-top">
+            <span class="badge">WCAG 2.1 AA</span>
+            <h3>Homework 4: Accessibility Audit &amp; Fix</h3>
+          </div>
+          <p>Full accessibility upgrade improving color contrast above 5.1:1, adding ARIA labels, hiding decorative waves, and adding keyboard focus rings.</p>
+          <div class="card-links">
+            <a href="https://github.com/mduman31/Homework4" target="_blank" rel="noopener noreferrer" aria-label="View Homework 4 source code on GitHub, opens in a new tab">GitHub Repo</a>
+          </div>
+        </article>
+
+        <!-- 5. Milestone 1 -->
+        <article class="card" data-category="milestone">
+          <div class="card-top">
+            <span class="badge">Milestone 1</span>
+            <h3>Capstone Milestone 1</h3>
+          </div>
+          <p>Foundational HTML structure, semantic page architecture, and initial project planning for my IT &amp; web development portfolio.</p>
+          <div class="card-links">
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="View Milestone 1 source code on GitHub, opens in a new tab">GitHub Repo</a>
+          </div>
+        </article>
+
+        <!-- 6. Milestone 3 -->
+        <article class="card" data-category="milestone">
+          <div class="card-top">
+            <span class="badge">Milestone 3</span>
+            <h3>Capstone Milestone 3</h3>
+          </div>
+          <p>Advanced styling, responsive layout refinement, and interactive JavaScript functionality leading into the final capstone build.</p>
+          <div class="card-links">
+            <a href="https://github.com/mduman31/MileStone3" target="_blank" rel="noopener noreferrer" aria-label="View Milestone 3 source code on GitHub, opens in a new tab">GitHub Repo</a>
+          </div>
         </article>
       </div>
     </section>
 
+    <!-- Contact Form -->
     <section id="contact">
-      <h2>Send a Message</h2>
+      <h2>Connect With Me</h2>
+      <p>Have feedback on my capstone draft or want to talk IT, networking, or gaming? Send a message below!</p>
       <form id="contact-form">
         <div class="field">
           <label for="visitor-name">Your Name</label>
@@ -358,92 +168,24 @@
 
   <footer>
     <div class="footer-inner">
-      <div>
-        <p><strong>&copy; 2026 MaryAnn Duman</strong> &bull; All Rights Reserved</p>
+      <div class="footer-info">
+        <p><strong>&copy; 2026 MaryAnn Duman</strong> &bull; New Castle, Delaware 19720</p>
         <p class="ohana-quote">&ldquo;Ohana means family. Family means nobody gets left behind or forgotten.&rdquo;</p>
+        <p class="footer-links">
+          <a href="https://github.com/mduman31" target="_blank" rel="noopener noreferrer" aria-label="Visit MaryAnn Duman's GitHub profile, opens in a new tab">GitHub (@mduman31)</a>
+          &bull;
+          <a href="#top">Back to Top &uarr;</a>
+        </p>
       </div>
 
       <aside class="weather-box" aria-label="Live Weather in New Castle, Delaware">
-        <h3>Live Weather &bull; New Castle, DE</h3>
+        <h3>Live Weather &bull; New Castle, DE (19720)</h3>
         <p id="weather-output" class="weather-details" aria-live="polite">Loading current forecast...</p>
         <button type="button" id="refresh-weather">Refresh Weather</button>
       </aside>
     </div>
   </footer>
 
-  <script>
-    // 1. Live Weather for New Castle, Delaware (Lat: 39.6620, Lon: -75.5663)
-    const weatherOutput = document.getElementById("weather-output");
-    const refreshWeatherBtn = document.getElementById("refresh-weather");
-
-    const weatherDescriptions = {
-      0: "Clear sky",
-      1: "Mainly clear",
-      2: "Partly cloudy",
-      3: "Overcast",
-      45: "Foggy",
-      48: "Depositing rime fog",
-      51: "Light drizzle",
-      53: "Moderate drizzle",
-55: "Dense drizzle",
-61: "Slight rain",
-63: "Moderate rain",
-65: "Heavy rain",
-71: "Slight snow",
-73: "Moderate snow",
-75: "Heavy snow",
-80: "Rain showers",
-95: "Thunderstorm"
-};
-async function loadNewCastleWeather() {
-weatherOutput.textContent = "Updating New Castle, DE weather...";
-try {
-const url =
-"open-meteo.com";
-const response = await fetch(url);
-if (!response.ok) throw new Error("Weather service unavailable");
-const data = await response.json();
-const current = data.current;
-const temp = Math.round(current.temperature_2m);
-const feelsLike = Math.round(current.apparent_temperature);
-const wind = Math.round(current.wind_speed_10m);
-const condition = weatherDescriptions[current.weather_code] || "Conditions updated";
-weatherOutput.textContent = ${temp}°F (Feels like ${feelsLike}°F) • ${condition} • Wind ${wind} mph;
-} catch (error) {
-weatherOutput.textContent = "Unable to load live weather right now. Try refreshing.";
-}
-}
-refreshWeatherBtn.addEventListener("click", loadNewCastleWeather);
-loadNewCastleWeather();
-// 2. Accessible Project Category Filter
-const filterButtons = document.querySelectorAll(".filter-btn");
-const projectCards = document.querySelectorAll(".card");
-filterButtons.forEach((btn) => {
-btn.addEventListener("click", () => {
-const selected = btn.dataset.filter;
-filterButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-projectCards.forEach((card) => {
-const matches = selected === "all" || card.dataset.category === selected;
-card.style.display = matches ? "block" : "none";
-});
-});
-});
-// 3. Accessible Contact Form Confirmation
-const contactForm = document.getElementById("contact-form");
-const formStatus = document.getElementById("form-status");
-contactForm.addEventListener("submit", (event) => {
-event.preventDefault();
-const name = document.getElementById("visitor-name").value.trim();
-formStatus.textContent = Mahalo, ${name}! Your message has been received.;
-contactForm.reset();
-});
----
-
-### What’s Built Into Your Draft
-* **Lilo & Stitch Theme:** Uses deep Stitch blue (`#1b6ca8`), ocean teal (`#073b4c`), hibiscus red (`#d90429`), golden sunset accents (`#ffbe0b`), a tropical island gradient background, and the classic *Ohana* quote in the footer.
-* **Live Weather in the Footer:** Pulls real-time temperature (°F), "feels like" temperature, sky conditions, and wind speed specifically for **New Castle, Delaware (`39.6620, -75.5663`)** with a working **Refresh Weather** button.
-* **Rubric-Ready Standards:** Includes semantic `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<aside>`, and `<footer>` tags, high-contrast text, visible yellow focus outlines for keyboard users, and linked `<label>` fields.
-
-<FollowUp>
-If you'd like to customize anything—such as replacing the **three sample projects** with your actual class assignments or adding a **Stitch/hibiscus image**—let me know the project titles and descriptions and I'll update the code for you!
-</FollowUp>
+  <script src="script.js"></script>
+</body>
+</html>
